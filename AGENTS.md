@@ -5,7 +5,7 @@
 ## 다른 PC에서 시작하기
 
 1. GitHub에서 [AndrewYoonK/AndrewDiabl4Maxroll](https://github.com/AndrewYoonK/AndrewDiabl4Maxroll)을 복제하고 **저장소 루트**를 Codex에서 연다. 이미 복제했다면 `git status -sb`, `git remote -v`로 변경 사항과 대상을 확인한다. 깨끗한 작업 트리에서는 `git pull --ff-only`로 동기화한다.
-2. [첫 화면](index.html)과 [소용돌이 야만용사](Whirlwind%20Barbarian/index.html)를 브라우저에서 연다. 기존 빌드의 동작을 확인하고 새 빌드 전용 폴더에서 작업한다. 기존 가이드 갱신 요청이면 해당 폴더를 수정한다.
+2. [첫 화면](index.html)과 [소용돌이 야만용사](Whirlwind-Barbarian-Guide/index.html)를 브라우저에서 연다. 기존 빌드의 동작을 확인하고 새 빌드 전용 폴더에서 작업한다. 기존 가이드 갱신 요청이면 해당 폴더를 수정한다.
 3. 다음과 같이 요청할 수 있다.
 
 > AGENTS.md를 따라 아래 Maxroll 원문을 소용돌이 야만용사와 같은 스타일로 한글화하고 홈페이지에 추가해 주세요. 검증 후 GitHub Pages에 배포해 주세요.  
