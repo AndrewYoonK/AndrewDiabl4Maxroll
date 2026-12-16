@@ -1,0 +1,17 @@
+# Local capture, build and validation files
+tools/
+UPDATE.md
+*.tmp
+*.bak
+*.log
+__pycache__/
+node_modules/
+.env
+.env.*
+*.pem
+*.key
+.codex/
+.vscode/
+.DS_Store
+Thumbs.db
+desktop.ini
