@@ -1,0 +1,23 @@
+body{background:#0b0b0d;color:#eee;font:16px/1.65 "Malgun Gothic",sans-serif;word-break:keep-all}
+body main{width:min(1040px,94%);max-width:none;margin:36px auto;padding:0}
+main a{color:#83c2ff;text-decoration:none}
+main a:hover{text-decoration:underline}
+main h1{font-size:clamp(26px,4vw,42px);margin:18px 0}
+main p{color:#ccc;margin:12px 0 20px}
+.split{display:grid;grid-template-columns:1fr 1fr;align-items:center;background:#101012}
+#warBody{width:100%;min-width:0;margin:auto}
+aside{padding:24px;background:#19191c}
+aside small,aside h3,#list b{color:#e8bd83}
+main h2{margin:6px 0 14px;font-size:25px}
+aside h3{margin:18px 0 8px;font-size:15px}
+#choices{display:flex;gap:6px;flex-wrap:wrap}
+#choices button{border:1px solid #494340;border-radius:5px;background:#252425;color:white;font-size:14px;padding:7px;cursor:pointer}
+#choices button:hover{border-color:#e8bd83}
+#overview,footer{margin:40px 0}
+#list a{display:grid;grid-template-columns:160px 1fr;gap:8px;padding:16px 8px;border-top:1px solid #363638;font-size:15px;color:#ddd}
+footer{font-size:14px;color:#aaa}
+#tip:not([hidden]){display:block;position:fixed;z-index:5000;max-height:80vh;overflow:auto;max-width:calc(100vw - 14px);background:#111;padding:12px}
+#tip .iconClose{position:sticky;float:right;top:0;background:#333;color:white;font-size:24px;cursor:pointer;z-index:10}
+#warBody [data-step]:after{content:attr(data-step);position:absolute;right:-12px;top:-12px;border-radius:50%;background:#19120a;color:#ffda95;border:2px solid #e6bc78;font:bold 23px/34px sans-serif;width:34px;text-align:center;z-index:5}
+@media(max-width:820px){.split,#list a{grid-template-columns:1fr}aside{padding:16px}#warBody{max-width:460px}#activities{flex-wrap:wrap}#list b{display:block}}
+#tip:not([hidden]),#tip .iconClose{pointer-events:auto!important} #tip:not([hidden]){padding-top:30px} #warBody .d4t-node[data-step] .d4t-icon{filter:brightness(1.45)}
