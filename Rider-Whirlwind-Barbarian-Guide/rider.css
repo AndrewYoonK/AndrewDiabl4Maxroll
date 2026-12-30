@@ -24,6 +24,11 @@ summary{cursor:pointer;font-weight:bold}
 #slots{padding:14px;grid-template-columns:1fr 1fr}
 #slots>div,#popup{display:flex;align-items:center;flex-wrap:wrap;align-content:start;gap:10px;font-size:14px}
 #slots b,#popup b{color:#f2bc7a}
+.socketDetails{margin:8px 0 12px;border-bottom:1px solid #514439;padding-bottom:8px}
+.socketDetails>div{display:flex;align-items:flex-start;gap:9px;padding:4px 0;line-height:1.5;overflow-wrap:anywhere}
+.socketDetails .d4t-gems-icon{flex:none;font-size:28px;margin-top:2px}
+#panel [data-gear] .equipment_Slot__socket__5mU1k>.d4t-gems-icon{filter:opacity(.85)}
+#panel [data-gear]:is(:hover,:focus-visible) .equipment_Slot__socket__5mU1k>.d4t-gems-icon{filter:none}
 img{object-fit:contain;width:46px;height:56px}
 .info{width:100%;font-size:14px;color:#eee}
 em,.info strong{display:block;margin-top:9px;color:#77bafc;font-style:normal}

@@ -31,11 +31,37 @@ const effects = {
 };
 const chief = ['반지 1','담대한 족장의 위상',3828328289,...gear[6].slice(3)];
 const runes = [
- [3128664768,'시르','이동하며 공물을 모아 가르를 발동합니다.'],
- [2231096072,'가르','시르와 조합해 극대화 확률을 높입니다.'],
- [3128664807,'이그니','켈과 함께 방어구 한 부위에 장착합니다.'],
- [2231096070,'켈','이그니와 조합해 이동 속도와 자원 회복을 챙깁니다.']
+ [3128664768,'시르','기술을 5번 시전하면 공물 300개를 얻고 3초 동안 기진맥진합니다.'],
+ [2231096072,'가르','공물 25개를 소모해 5초 동안 극대화 확률이 2% 증가합니다. 최대 10%까지 중첩됩니다.'],
+ [3128664807,'이그니','0.3초마다 공물 25개를 최대 500개까지 저장합니다. 기본 기술이 아닌 기술을 시전하면 저장한 공물을 얻습니다.'],
+ [2231096070,'켈','공물 500개를 소모해 성기사의 집결을 발동하고 8초 동안 자원과 이동 속도를 얻습니다.']
 ];
+// Maxroll icons.gems에서 장착 이미지(socketedImage)가 있으면 기본 이미지보다 우선한다.
+const ruby=[21,'웅장한 루비','힘 +90'];
+const skull=[161,'온전한 호라드림 해골','물리 피해 계수 ×32%'];
+const sockets={
+ 0:[ruby,ruby],
+ 1:[[114,...runes[0].slice(1)],[58,...runes[1].slice(1)]],
+ 3:[[141,...runes[2].slice(1)],[132,...runes[3].slice(1)]],
+ 5:[[164,'심연 고뇌의 가시','화염 저항 +4,375 · 공격 속도와 극대화 확률이 각각 20% 증가하지만 주 자원 소모량이 30% 증가합니다.']],
+ 6:[[163,'심연 고통의 가시','독 저항 +4,375 · 피해 감소를 25% 얻지만 이동 속도가 30% 감소합니다.']],
+ 7:[[168,'심연 검은 영혼석의 가시','모든 능력치 +50 · 적을 처치하면 10초 동안 영혼을 흡수합니다. 영혼 하나당 공격력이 2.5%[x], 받는 피해가 1% 증가합니다. 최대 200회 중첩되며 지속시간은 갱신되지 않습니다.']],
+ 8:[skull,skull],
+ 9:[[151,'웅장한 해골','물리 피해 계수 ×24%']],
+ 10:[skull],
+ 11:[skull,skull]
+};
+function gemIcon(index){
+ return '<span class="d4t-gems-icon" aria-hidden="true" style="background-position:-'+index%16+'em -'+Math.floor(index/16)+'em"></span>';
+}
+function socketDetails(list){
+ if(!list.length)return '';
+ return '<div class="socketDetails">'+[...new Set(list)].map(gem=>{
+  const [index,name,effect]=gem;
+  const count=list.filter(item=>item===gem).length;
+  return '<div>'+gemIcon(index)+'<div><b>'+name+(count>1?' ×'+count:'')+'</b><br>'+(count>1?'개당 ':'')+effect+'</div></div>';
+ }).join('')+'</div>';
+}
 const charms = [
  [2547402034,'금빛 현현의 문장','고유 부적을 최대 3개 장착할 수 있습니다.'],
  [3390737293,'도가니의 포바','광전사의 도가니 세트 부적입니다. 반지 두 곳에 세트 개수 +1을 적용합니다.'],
@@ -102,7 +128,8 @@ function render(){
   title.className='equipment_Slot__title__LbpTG d4-color-'+color;
   title.textContent=name;
   el.querySelector('.equipment_Slot__subtitle__z725L').textContent=part;
-  const body='<em>기본 속성</em>'+base+'<em>담금질</em>'+temper+'<em>명품화</em>'+master+'<strong>'+note+'</strong>';
+  const gems=sockets[i]||[];
+  const body=socketDetails(gems)+'<em>기본 속성</em>'+base+'<em>담금질</em>'+temper+'<em>명품화</em>'+master+'<strong>'+note+'</strong>';
   const quality={unique:'고유',mythic:'신화 고유',legendary:'전설'}[color];
   const art=el.querySelector('.equipment_Slot__image__BBG4p').style.backgroundImage;
   const tip='<div class="d4t-GameTooltip d4t-tip-'+color+'">'+
@@ -111,13 +138,19 @@ function render(){
    '<div class="d4t-sub-title">'+quality+' '+part+'</div></div>'+
    '<div class="d4t-separator d4t-left"></div><ul>'+effects[name]+'</ul>'+
    '<div class="d4t-separator"></div><small>RIDER 추천 세팅</small><div class="info">'+body+'</div></div>';
-  bind(el,part+' · '+name,tip);
+  bind(el,[part,name,...gems.map(g=>g[1])].join(' · '),tip);
   const item=document.createElement('div');
   item.innerHTML=detail(id,name,part,body);
   $('#slots').append(item);
  });
 }
 function setupPanel(){
+ document.querySelectorAll('[data-gear]').forEach(el=>{
+  const item=el.querySelector('.equipment_Slot__item__g_CQa');
+  for(const [index] of sockets[el.dataset.gear]||[]){
+   item.insertAdjacentHTML('beforeend','<div class="equipment_Slot__socket__5mU1k">'+gemIcon(index)+'</div>');
+  }
+ });
  document.querySelectorAll('[data-rune]').forEach(el=>{
   const [id,name,text]=runes[el.dataset.rune];
   paint(el.firstElementChild,id);
